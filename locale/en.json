@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tweaks",
+    "description": "Misc tweaks for dsh: a native desktop turn-end alert, a larger auto-unrolled read_image tool view, and a /dsh-open launcher bookmark route — live-tunable from the plugin settings card.",
+    "detail": "docs/DETAIL.md"
+  }
+}

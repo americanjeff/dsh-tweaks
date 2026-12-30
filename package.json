@@ -1,0 +1,111 @@
+{
+  "name": "dsh-tweaks",
+  "version": "0.2.0",
+  "license": "MIT",
+  "description": "Misc tweaks for dsh: a native desktop turn-end alert (toast + sound), a larger auto-unrolled read_image tool view, and a /dsh-open launcher bookmark route \u2014 all live-tunable from the plugin settings card.",
+  "author": "American Jeff <jeff@americanjeff.com>",
+  "homepage": "https://github.com/americanjeff/dsh-tweaks",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/americanjeff/dsh-tweaks.git"
+  },
+  "bugs": {
+    "url": "https://github.com/americanjeff/dsh-tweaks/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "tweaks",
+    "turn-end",
+    "notification",
+    "sound",
+    "images",
+    "read_image",
+    "tool-view",
+    "launcher",
+    "settings"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.2"
+  },
+  "main": "./dist/dsh/index.js",
+  "types": "./dist/dsh/index.d.ts",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": {
+      "types": "./dist/dsh/index.d.ts",
+      "default": "./dist/dsh/index.js"
+    },
+    "./client": "./dist/dsh/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "locale/*.json",
+    "dsh.cordis.yml",
+    "icon.svg",
+    "e2e-tweaks-card-clean-dark.png"
+  ],
+  "scripts": {
+    "build": "tsc && tsc -p tsconfig.client.json && tsdown",
+    "prepack": "npm run build",
+    "test": "vitest run"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./dsh.cordis.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-store",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "external": []
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.2",
+    "@deepseek-ai/dsh-settings": ">=0.2.0-rc.1",
+    "@deepseek-ai/schemastery": ">=3.18.2"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-settings": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.4",
+    "@deepseek-ai/dsh-client-locale": "next",
+    "@deepseek-ai/dsh-client-store": "next",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": "next",
+    "@deepseek-ai/dsh-client-ui-primitives": "next",
+    "@deepseek-ai/dsh-client-ui-renderer": "next",
+    "@deepseek-ai/dsh-client-ui-settings": "next",
+    "@deepseek-ai/dsh-client-ui-slots": "next",
+    "@deepseek-ai/dsh-client-ui-tool": "next",
+    "@deepseek-ai/dsh-session": "0.2.1-rc.5",
+    "@deepseek-ai/dsh-settings": "next",
+    "@deepseek-ai/schemastery": "^3.18.4",
+    "@types/node": "^22.0.0",
+    "@types/react": "~18.3.1",
+    "tsdown": "^0.22.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

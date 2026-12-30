@@ -1,0 +1,6 @@
+# (pnpm 10/11 workspace config. No allowBuilds needed yet: no dev-only
+# dependency in this project ships an install script that must be
+# approved. The dsh family devDeps float on the `next` dist-tag; no
+# override table is needed. NOTE: dist tags are mutable but pnpm reuses
+# lockfile resolutions on plain `pnpm install` — after a host upgrade
+# run `pnpm update '@deepseek-ai/*'` to re-resolve the tags.)

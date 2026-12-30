@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "微调",
+    "description": "dsh 杂项微调：回合结束桌面提醒、更大且自动展开的 read_image 工具视图，以及 /dsh-open 启动书签路由——均可在插件设置卡片中实时调整。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

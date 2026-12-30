@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.e2e/
+# e2e capture outputs: e2e-tweaks-card-clean-dark.png stays tracked
+# (README image); the other states regenerate on each run.
+e2e-tweaks-card-*.png
+*.tsbuildinfo
+.vitest-cache/
+.pnpm-store/
+*.tgz
+BUGS.md

@@ -1,0 +1,18 @@
+# dsh-tweaks bundle patch layer: the single plugin row that mounts the
+# dsh-tweaks plugin.
+#
+# The row is the BARE package name: dsh resolves it to `main`
+# (dist/dsh/index.js — the node half: the `Config` write-gate schema for
+# this entry's `config:` block and the session listener/routes in `apply`)
+# as its node half, and the web app's client scanner keys the same row's
+# name to `require.resolve('dsh-tweaks/package.json')` to pick up the
+# browser half (`dsh.client` + the `./client` export). Dual-face package,
+# one row.
+#
+# No config row: the bundle boots with the schema defaults (every tweak
+# ON). The Tweaks settings card (or an out-of-band edit of
+# this entry's `config:` in the profile's `cordis.patch.yml`) tunes it at
+# boot or hot-reload, no row change needed.
+- insert:
+    - id: dsh-tweaks
+      name: 'dsh-tweaks'
